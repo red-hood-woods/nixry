@@ -1,0 +1,63 @@
+#+author: Alice Lidell
+#+TITLE: System Configuration & Update Guide
+
+Welcome! This is the "instruction manual" for your custom NixOS system. It is designed to be super easy to handle. Since NixOS remembers every working configuration, you can never accidentally break your computer—you can always just restart and pick the older, working version from the boot screen!
+
+* How to Keep Your System Up to Date
+
+Whenever you want to install the latest software updates, security patches, or if you made changes to these files, just run these commands.
+
+1. First, open your Terminal and go into your system folder:
+#+begin_src sh
+cd ~/nixry
+#+end_src
+
+2. Second, tell the system to fetch all the newest versions of your apps:
+#+begin_src sh
+nix flake update
+#+end_src
+/(This might take a minute or two as it downloads the latest package information!)/
+
+3. Finally, apply the updates to your computer:
+#+begin_src sh
+sudo nixos-rebuild switch --flake .#teaparty
+#+end_src
+/(It will ask for your account password. Just type it in and hit Enter! Note: Your password won't show up on screen when you type it—this is normal, just hit Enter when you're done!)/
+
+
+* How to Reinstall (If You Need to Start Over)
+
+If you ever get a new laptop or need to completely wipe the current one, grab a NixOS USB stick and follow these steps. 
+
+1. Boot up the NixOS Installer from your USB drive and open the Terminal.
+   
+2. Get the system configuration folder:
+#+begin_src sh
+nix-shell -p git
+git clone https://github.com/red-hood-woods/nixry.git /mnt/nixry
+#+end_src
+
+3. Format the drive automatically using out preset layout:
+#+begin_src sh
+sudo nix --experimental-features "nix-command flakes" run github:nix-community/disko -- --mode disko /mnt/nixry/hosts/teaparty/disko.nix
+#+end_src
+
+4. Actually install the system onto the newly formatted drive:
+#+begin_src sh
+sudo nixos-install --flake /mnt/nixry#teaparty
+#+end_src
+
+5. During the install, it will prompt you to type a password for the "root" (superuser). Go ahead and set one.
+
+6. Once it finishes, turn off the computer, remove the USB stick, and turn it back on. You're done! 🎉
+
+
+* What are all these folders?
+
+If you ever want to change how something looks or behaves, here's a cheat sheet of where things are:
+- =flake.nix= :: The "master list" that stitches the whole computer together.
+- =hosts/teaparty/= :: Hardware details (like your disk setup and laptop-specific drivers).
+- =users/lilly/= :: Your personal desktop and app configurations. 
+- =modules/home/apps/= :: The actual apps you have installed (like your browser, games, etc).
+
+Enjoy your super solid and totally customized setup!
