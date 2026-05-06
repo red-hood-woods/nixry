@@ -49,7 +49,7 @@ sudo nixos-install --flake /mnt/nixry#teaparty
 
 5. During the install, it will prompt you to type a password for the "root" (superuser). Go ahead and set one.
 
-6. Once it finishes, turn off the computer, remove the USB stick, and turn it back on. You're done! 🎉
+6. Once it finishes, turn off the computer, remove the USB stick, and turn it back on. You're done!
 
 
 * What are all these folders?
